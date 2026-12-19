@@ -1,0 +1,13 @@
+Transitive sets in random majority tournaments
+Copyright 2026 Han Wu
+
+Proof.lean preserves the five voting definitions from Google DeepMind's
+Formal Conjectures project, contributed by Arav-Bhandari in pull request 9869.
+Copyright 2026 The Formal Conjectures Authors
+Licensed under the Apache License, Version 2.0.
+
+Source
+https://github.com/google-deepmind/formal-conjectures/blob/8aafe4c9d98d6a340663a34a89c7a45f1cbdda0c/FormalConjectures/Arxiv/2603.04174/MajorityTournaments.lean
+
+The file imports Mathlib directly. The proof establishes the negation
+of the original conjecture.

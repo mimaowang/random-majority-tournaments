@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this formal proof and give the revision you used."
+title: "Transitive sets in random majority tournaments"
+type: software
+authors:
+  - family-names: Wu
+    given-names: Han
+license: Apache-2.0
+keywords:
+  - majority tournaments
+  - transitive sets
+  - voting theory
+  - probabilistic combinatorics
+  - Lean
