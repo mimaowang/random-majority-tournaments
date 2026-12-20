@@ -1,0 +1,92 @@
+version: "v0.4"
+project:
+  name: "A counterexample to Conjecture 1.4 on random majority tournaments"
+  description: >-
+    Suppose 2k − 1 voters independently rank n alternatives, each ranking
+    being uniform. Let X be the size of the largest subset on which pairwise
+    majority votes agree with a single order. For each positive integer k,
+    let r_k be the infimum of the real exponents a for which E[X] is at most
+    n^a for all sufficiently large n. We prove that k r_k is unbounded,
+    disproving Conjecture 1.4 of Shapira and Yuster.
+  authors: ["Han Wu"]
+  responsible_maintainers: ["Han Wu"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05C20", "05C80", "05D40"]
+sources:
+  - title: "Transitive sets in random majority tournaments"
+    authors: ["Han Wu"]
+    type: original-proof
+    relationship: other
+    location: "Proof.lean"
+    note: >-
+      The proof constructs ordered lists of grid points by pairing voter
+      coordinates. It then counts occupied boxes under uniform random
+      rankings and uses powers of a grid to pass to arbitrarily large n.
+    license: Apache-2.0
+  - title: "On Ramsey Properties of k-Majority Tournaments"
+    authors: ["Asaf Shapira", "Raphael Yuster"]
+    type: paper
+    id: "https://arxiv.org/abs/2603.04174"
+    location: "Section 1.2, Conjecture 1.4"
+    relationship: background
+    note: "The source of the conjecture and the voting model."
+  - title: "Random sequence of integers which is everywhere probably increasing"
+    authors: ["Will Sawin"]
+    type: web discussion
+    id: "https://mathoverflow.net/a/206245"
+    relationship: background
+    note: >-
+      Sawin's digit construction gives another route to a counterexample
+      when combined with the transfer to random rankings. The Lean proof
+      constructs its own grids.
+  - title: "The length of an s-increasing sequence of r-tuples"
+    authors: ["W. T. Gowers", "J. Long"]
+    type: paper
+    id: "https://arxiv.org/abs/1609.08688"
+    relationship: background
+    note: "Increasing tuples and lexicographic products."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/8aafe4c9d98d6a340663a34a89c7a45f1cbdda0c/FormalConjectures/Arxiv/2603.04174/MajorityTournaments.lean"
+    relationship: builds-on
+    note: >-
+      The five voting definitions come from the statement contributed by
+      Arav-Bhandari. The theorem proved here negates growthExponent_isBigO.
+status:
+  scope: >-
+    For every proposed constant C there exists a positive integer k
+    with r_k greater than C/k. The proof does not determine r_k for each k.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4, Mathlib and Lake."
+  notes: >-
+    Han Wu worked with OpenAI Codex to develop the mathematical proof and
+    formalize it in Lean. Codex developed the construction, wrote and checked
+    the Lean code, and helped prepare the submission.
+fidelity:
+  divergences: >-
+    The standalone project imports Mathlib directly and omits the catalogue
+    attributes. The comparison target is the logical negation of the
+    conjecture with its original quantifiers. The only placeholder is the
+    statement in Challenge.lean. Proof.lean is independent of Challenge.
+review:
+  status: self-assessed
+  notes: >-
+    Check.lean checks the negated proposition and restricts the theorem's
+    axioms to the three listed above. The five definitions were compared
+    with the upstream source.
+alignment:
+  namespace: "MajorityProof"
+  statements:
+    - source: "Shapira and Yuster, Conjecture 1.4 (negative answer)"
+      lean: "MajorityProof.not_growthExponent_isBigO"
+      module: Proof
+      status: proved
+      note: "No absolute constant bounds k r_k for all positive integers k."

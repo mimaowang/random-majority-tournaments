@@ -12,3 +12,6 @@ name = "Proof"
 
 [[lean_lib]]
 name = "Check"
+
+[[lean_lib]]
+name = "Challenge"
